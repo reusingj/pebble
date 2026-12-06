@@ -1,0 +1,21 @@
+{
+  "smtp": {
+    "host": "smtp.example.com",
+    "port": 587,
+    "secure": false,
+    "auth": {
+      "user": "smtp-user",
+      "pass": "replace-with-a-secret"
+    },
+    "from": "Pebble <webhooks@example.com>"
+  },
+  "deploy": {
+    "secret": "replace-with-a-long-random-secret",
+    "requireSecret": true,
+    "emailTo": "ops@example.com",
+    "subject": "Webhook {{webhookName}}: {{payload.event}}",
+    "body": "<h2>{{payload.event}}</h2><pre>{{payload}}</pre><p>Received at {{receivedAt}}</p>",
+    "contentType": "html",
+    "maxBodyBytes": 1048576
+  }
+}
